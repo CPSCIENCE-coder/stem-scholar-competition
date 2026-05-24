@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Scholar Competition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0a1628;
+      --blue:    #1a3a6b;
+      --sky:     #2563eb;
+      --accent:  #f59e0b;
+      --gold:    #d97706;
+      --teal:    #0d9488;
+      --light:   #f0f4ff;
+      --white:   #ffffff;
+      --gray:    #6b7280;
+      --border:  #e5e7eb;
+      --text:    #1f2937;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.4); }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -1px;
+    }
+    .nav-logo-text {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .nav-logo-text span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.78);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--navy) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; transform: translateY(-1px); }
+
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-burger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37, 99, 235, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(13, 148, 136, 0.18) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* floating particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: .55;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0) rotate(0deg); opacity: .4; }
+      50%  { opacity: .7; }
+      100% { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,158,11,.15);
+      border: 1px solid rgba(245,158,11,.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: "★"; font-size: 11px; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-title span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,.68);
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      color: white;
+      text-decoration: none;
+      padding: 15px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(37,99,235,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      text-decoration: none;
+      padding: 15px 36px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,.35);
+      font-weight: 600;
+      font-size: 15px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: 4px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.35);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: "";
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,.2);
+    }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 96px 5%; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 680px;
+    }
+    .center { text-align: center; }
+    .center .section-desc { margin: 0 auto; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--light);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 48px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: "⚗";
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      font-size: 140px;
+      opacity: .06;
+      line-height: 1;
+    }
+    .about-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .about-card-title span { color: var(--accent); }
+    .about-card p { color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 24px; }
+    .about-pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .about-float-badge {
+      position: absolute;
+      bottom: -18px;
+      right: 28px;
+      background: var(--accent);
+      color: var(--navy);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(245,158,11,.35);
+    }
+    .about-points { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+    .about-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .about-point-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .about-point-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .about-point-text p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── CATEGORIES ─── */
+    #categories { background: white; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .cat-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 0 0 14px 14px;
+      background: var(--cat-color, var(--sky));
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); border-color: transparent; }
+    .cat-card:hover::after { transform: scaleX(1); }
+    .cat-icon { font-size: 32px; margin-bottom: 14px; }
+    .cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .cat-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── TIMELINE ─── */
+    #timeline { background: var(--navy); color: white; }
+    #timeline .section-title { color: white; }
+    #timeline .section-label { color: var(--accent); }
+    #timeline .section-desc { color: rgba(255,255,255,.55); }
+
+    .timeline-track {
+      position: relative;
+      margin-top: 64px;
+      padding-left: 32px;
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--sky), var(--teal), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 48px 40px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -40px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 3px solid var(--navy);
+      box-shadow: 0 0 0 3px var(--sky);
+      transition: transform .2s;
+    }
+    .timeline-item.active .timeline-dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent); transform: scale(1.2); }
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .timeline-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 6px;
+    }
+    .timeline-desc { font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+    .timeline-cta {
+      margin-top: 48px;
+      padding: 28px 32px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .timeline-cta p { color: rgba(255,255,255,.7); font-size: 15px; }
+    .timeline-cta strong { color: white; }
+
+    /* ─── PRIZES ─── */
+    #prizes { background: var(--light); }
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .prize-card {
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .prize-card:hover { transform: translateY(-6px); }
+    .prize-card.gold-prize {
+      background: linear-gradient(135deg, #b45309, #d97706, #f59e0b);
+      color: white;
+      box-shadow: 0 16px 48px rgba(217,119,6,.35);
+      transform: translateY(-8px);
+    }
+    .prize-card.silver-prize {
+      background: linear-gradient(135deg, #475569, #64748b, #94a3b8);
+      color: white;
+      box-shadow: 0 8px 32px rgba(71,85,105,.25);
+    }
+    .prize-card.bronze-prize {
+      background: linear-gradient(135deg, #7c2d12, #9a3412, #c2410c);
+      color: white;
+      box-shadow: 0 8px 32px rgba(124,45,18,.25);
+    }
+    .prize-medal { font-size: 52px; margin-bottom: 16px; line-height: 1; }
+    .prize-rank {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .75;
+      margin-bottom: 10px;
+    }
+    .prize-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .prize-amount { font-size: 2rem; font-weight: 900; margin-bottom: 20px; }
+    .prize-perks { list-style: none; font-size: 13px; opacity: .85; line-height: 2; }
+    .prize-perks li::before { content: "✓  "; font-weight: 700; }
+
+    .prizes-note {
+      margin-top: 40px;
+      text-align: center;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 32px;
+      color: var(--gray);
+      font-size: 14px;
+    }
+    .prizes-note strong { color: var(--navy); }
+
+    /* ─── ELIGIBILITY ─── */
+    #eligibility { background: white; }
+    .elig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 52px;
+      align-items: start;
+    }
+    .elig-card {
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .elig-card.yes { background: #ecfdf5; border: 1.5px solid #a7f3d0; }
+    .elig-card.no  { background: #fef2f2; border: 1.5px solid #fecaca; }
+    .elig-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .elig-card.yes .elig-card-title { color: #065f46; }
+    .elig-card.no  .elig-card-title { color: #991b1b; }
+    .elig-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .elig-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .elig-card.yes .elig-list li { color: #065f46; }
+    .elig-card.no  .elig-list li { color: #7f1d1d; }
+    .elig-list li::before { flex-shrink: 0; margin-top: 1px; }
+    .elig-card.yes .elig-list li::before { content: "✓"; color: #059669; font-weight: 800; }
+    .elig-card.no  .elig-list li::before { content: "✕"; color: #dc2626; font-weight: 800; }
+
+    .elig-rules {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .rule-card {
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--light);
+      border: 1.5px solid var(--border);
+    }
+    .rule-num {
+      width: 28px; height: 28px;
+      background: var(--sky);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .rule-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .rule-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── SUBMISSION ─── */
+    #submission { background: var(--light); }
+    .sub-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+      counter-reset: step;
+    }
+    .sub-step {
+      background: white;
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1.5px solid var(--border);
+      position: relative;
+      transition: box-shadow .2s;
+    }
+    .sub-step:hover { box-shadow: 0 8px 32px rgba(0,0,0,.06); }
+    .sub-step-num {
+      counter-increment: step;
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .sub-step-num::before { content: counter(step); }
+    .sub-step h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .sub-step p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    .sub-format {
+      margin-top: 40px;
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 36px 40px;
+      color: white;
+    }
+    .sub-format h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: white; }
+    .format-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .format-item { display: flex; gap: 12px; align-items: flex-start; }
+    .format-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .format-item strong { display: block; font-size: 13px; color: white; margin-bottom: 3px; }
+    .format-item span { font-size: 12px; color: rgba(255,255,255,.5); }
+
+    /* ─── JUDGES ─── */
+    #judges { background: white; }
+    .judges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .judge-card {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .judge-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(0,0,0,.07); }
+    .judge-avatar {
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      color: white;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+    }
+    .judge-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .judge-title { font-size: 12px; color: var(--sky); font-weight: 600; margin-bottom: 6px; }
+    .judge-inst { font-size: 12px; color: var(--gray); }
+
+    .judges-note {
+      margin-top: 36px;
+      padding: 24px;
+      background: var(--light);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    .judges-note strong { color: var(--navy); }
+
+    /* ─── FAQ ─── */
+    #faq { background: var(--light); }
+    .faq-list { max-width: 780px; margin: 52px auto 0; }
+    .faq-item {
+      border-bottom: 1.5px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      user-select: none;
+      gap: 16px;
+    }
+    .faq-question:hover { color: var(--sky); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--gray);
+      transition: transform .3s, background .2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--sky); border-color: var(--sky); color: white; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-answer { max-height: 240px; padding-bottom: 20px; }
+
+    /* ─── REGISTER ─── */
+    #register {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #0d3b80 100%);
+      color: white;
+      text-align: center;
+      padding: 96px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    #register::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    #register .section-title { color: white; }
+    #register .section-label { color: var(--accent); }
+    .register-content { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
+    .register-desc { color: rgba(255,255,255,.65); font-size: 1.05rem; line-height: 1.7; margin: 0 auto 40px; }
+    .register-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+    .register-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08);
+      color: white;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .register-form input::placeholder { color: rgba(255,255,255,.38); }
+    .register-form input:focus { border-color: var(--accent); }
+    .register-form button {
+      background: var(--accent);
+      color: var(--navy);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .register-form button:hover { background: var(--gold); transform: translateY(-1px); }
+    .register-note { font-size: 12px; color: rgba(255,255,255,.38); margin-bottom: 48px; }
+    .register-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .register-links a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .register-links a:hover { color: white; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #06101e;
+      color: rgba(255,255,255,.45);
+      padding: 48px 5% 28px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 28px;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--sky), var(--teal));
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .footer-logo-text { color: white; font-size: 14px; font-weight: 700; }
+    .footer-brand p { font-size: 13px; line-height: 1.7; }
+    .footer-col h5 {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: white; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .footer-bottom a { color: rgba(255,255,255,.45); text-decoration: none; }
+    .footer-bottom a:hover { color: white; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .prizes-grid { grid-template-columns: 1fr; }
+      .prize-card.gold-prize { transform: none; }
+      .elig-grid { grid-template-columns: 1fr; }
+      .timeline-cta { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 64px 6%; }
+      .hero-stats { gap: 32px; }
+      .register-form { flex-direction: column; }
+    }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(10, 22, 40, 0.98);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      padding: 20px 5%;
+      flex-direction: column;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ NAVBAR ═══════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">S²</div>
+    <div class="nav-logo-text">STEM <span>Scholar</span><br>Competition</div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#prizes">Prizes</a></li>
+    <li><a href="#submission">Submit</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#register" class="nav-cta">Register Now</a></li>
+  </ul>
+
+  <div class="nav-burger" id="burgerBtn" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about"      onclick="toggleMobileNav()">About</a>
+  <a href="#categories" onclick="toggleMobileNav()">Categories</a>
+  <a href="#timeline"   onclick="toggleMobileNav()">Timeline</a>
+  <a href="#prizes"     onclick="toggleMobileNav()">Prizes</a>
+  <a href="#submission" onclick="toggleMobileNav()">How to Submit</a>
+  <a href="#eligibility" onclick="toggleMobileNav()">Eligibility</a>
+  <a href="#faq"        onclick="toggleMobileNav()">FAQ</a>
+  <a href="#register"   onclick="toggleMobileNav()">Register Now →</a>
+</div>
+
+<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">2026 Annual Competition — Open Worldwide</div>
+
+    <h1 class="hero-title">
+      The STEM Scholar<br>
+      <span>Competition</span>
+    </h1>
+
+    <p class="hero-sub">
+      A prestigious research paper competition for high school students across all STEM disciplines — Science, Technology, Engineering, and Mathematics. Showcase your curiosity, rigor, and innovation on a global stage.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#register" class="btn-primary">Apply Now — Free to Enter</a>
+      <a href="#about"    class="btn-outline">Learn More</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">STEM Categories</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$<span>5,000</span></div>
+        <div class="stat-label">Total Prize Pool</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">9–12<span>th</span></div>
+        <div class="stat-label">Grade Eligible</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Student-Focused</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══════════════════════════════════ ABOUT ═══════════════════════════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-title">Advancing <span>Student Science</span></div>
+        <p>The STEM Scholar Competition was founded to provide high school researchers with the recognition and platform that serious scientific work deserves — regardless of school resources or geography.</p>
+        <div class="about-pill-row">
+          <span class="pill">Biology</span>
+          <span class="pill">Physics</span>
+          <span class="pill">Computer Science</span>
+          <span class="pill">Chemistry</span>
+          <span class="pill">Engineering</span>
+          <span class="pill">Mathematics</span>
+          <span class="pill">Earth Science</span>
+          <span class="pill">Neuroscience</span>
+        </div>
+        <div class="about-float-badge">Inaugural 2026 Cohort</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">About the Competition</div>
+      <h2 class="section-title">Why STEM Scholar?</h2>
+      <ul class="about-points">
+        <li class="about-point">
+          <div class="about-point-icon" style="background:#dbeafe;">🔬</div>
+          <div class="about-point-text">
+            <strong>Research-First</strong>
+            <p>We evaluate the quality of your scientific thinking — hypothesis, methodology, analysis, and conclusions — not just presentation.</p>
+          </div>
+        </li>
+        <li class="about-point">
+          <div class="about-point-icon" style="background:#d1fae5;">🌍</div>
+          <div class="about-point-text">
+            <strong>Open to All Students</strong>
+            <p>Any high school student from any country may enter. No lab affiliation or school sponsorship required.</p>
+          </div>
+        </li>
+        <li class="about-point">
+          <div class="about-point-icon" style="background:#fef3c7;">🏅</div>
+          <div class="about-point-text">
+            <strong>Expert Judging Panel</strong>
+            <p>Papers are reviewed by researchers, professors, and industry professionals who provide meaningful written feedback.</p>
+          </div>
+        </li>
+        <li class="about-point">
+          <div class="about-point-icon" style="background:#ede9fe;">📄</div>
+          <div class="about-point-text">
+            <strong>Publication Opportunity</strong>
+            <p>Top papers will be featured in the STEM Scholar Digital Journal — a peer-reviewed student publication.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CATEGORIES ═══════════════════════════════════ -->
+<section id="categories">
+  <div class="center reveal">
+    <div class="section-label">Disciplines</div>
+    <h2 class="section-title">All STEM Fields Welcome</h2>
+    <p class="section-desc">
+      Submit research in any area of Science, Technology, Engineering, or Mathematics. Interdisciplinary work spanning multiple categories is especially encouraged.
+    </p>
+  </div>
+
+  <div class="categories-grid">
+    <div class="cat-card reveal" style="--cat-color:#3b82f6;">
+      <div class="cat-icon">🧬</div>
+      <div class="cat-name">Biology & Life Sciences</div>
+      <div class="cat-desc">Genetics, ecology, microbiology, cell biology, evolutionary biology, and more.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#8b5cf6;">
+      <div class="cat-icon">⚗️</div>
+      <div class="cat-name">Chemistry</div>
+      <div class="cat-desc">Organic, inorganic, analytical, physical, and biochemistry research.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#ef4444;">
+      <div class="cat-icon">⚛️</div>
+      <div class="cat-name">Physics</div>
+      <div class="cat-desc">Mechanics, electromagnetism, quantum phenomena, thermodynamics, and astrophysics.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#10b981;">
+      <div class="cat-icon">💻</div>
+      <div class="cat-name">Computer Science & AI</div>
+      <div class="cat-desc">Algorithms, machine learning, cybersecurity, software engineering, and data science.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#f59e0b;">
+      <div class="cat-icon">📐</div>
+      <div class="cat-name">Mathematics</div>
+      <div class="cat-desc">Pure mathematics, applied math, statistics, probability, and mathematical proofs.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#0d9488;">
+      <div class="cat-icon">⚙️</div>
+      <div class="cat-name">Engineering</div>
+      <div class="cat-desc">Mechanical, electrical, civil, biomedical, environmental, and aerospace engineering.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#6366f1;">
+      <div class="cat-icon">🧠</div>
+      <div class="cat-name">Neuroscience & Psychology</div>
+      <div class="cat-desc">Cognitive science, behavioral research, neurobiology, and mental health studies.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#84cc16;">
+      <div class="cat-icon">🌿</div>
+      <div class="cat-name">Environmental & Earth Science</div>
+      <div class="cat-desc">Climate science, geology, ecology, sustainability, and environmental studies.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#ec4899;">
+      <div class="cat-icon">🏥</div>
+      <div class="cat-name">Medicine & Public Health</div>
+      <div class="cat-desc">Epidemiology, pharmacology, medical devices, disease prevention, and health policy.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#f97316;">
+      <div class="cat-icon">🚀</div>
+      <div class="cat-name">Space & Astronomy</div>
+      <div class="cat-desc">Cosmology, planetary science, observational astronomy, and space technology.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#06b6d4;">
+      <div class="cat-icon">🔗</div>
+      <div class="cat-name">Interdisciplinary</div>
+      <div class="cat-desc">Research that meaningfully bridges two or more STEM disciplines in a novel way.</div>
+    </div>
+    <div class="cat-card reveal" style="--cat-color:#a78bfa;">
+      <div class="cat-icon">➕</div>
+      <div class="cat-name">Other STEM Fields</div>
+      <div class="cat-desc">Agricultural science, materials science, robotics, linguistics, and more — if it's STEM, it qualifies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ TIMELINE ═══════════════════════════════════ -->
+<section id="timeline">
+  <div class="center reveal">
+    <div class="section-label">Key Dates</div>
+    <h2 class="section-title">Competition Timeline</h2>
+    <p class="section-desc">Mark your calendar — all deadlines are at 11:59 PM Eastern Time.</p>
+  </div>
+
+  <div style="max-width:680px; margin: 0 auto;">
+    <div class="timeline-track">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">September 1, 2026</div>
+        <div class="timeline-title">Applications Open</div>
+        <div class="timeline-desc">Registration portal opens. Create your account and start preparing your abstract.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">October 15, 2026</div>
+        <div class="timeline-title">Abstract Submission Deadline</div>
+        <div class="timeline-desc">Submit a 300-word abstract for preliminary review. All registered applicants will receive confirmation.</div>
+      </div>
+      <div class="timeline-item active reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">November 30, 2026</div>
+        <div class="timeline-title">Full Paper Submission Deadline</div>
+        <div class="timeline-desc">Submit your complete research paper (1,500–5,000 words) via the submission portal.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">January 2027</div>
+        <div class="timeline-title">Review & Judging Period</div>
+        <div class="timeline-desc">Expert judges evaluate all submissions. Shortlisted authors may be invited for a brief Q&A.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">February 14, 2027</div>
+        <div class="timeline-title">Results & Awards Announced</div>
+        <div class="timeline-desc">Winners notified by email. Results published on the STEM Scholar website. Virtual awards ceremony held.</div>
+      </div>
+    </div>
+
+    <div class="timeline-cta reveal">
+      <div>
+        <p><strong>Registration is now open.</strong></p>
+        <p>Spots are limited — secure your place in the 2026 cohort today.</p>
+      </div>
+      <a href="#register" class="btn-primary">Register Free →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRIZES ═══════════════════════════════════ -->
+<section id="prizes">
+  <div class="center reveal">
+    <div class="section-label">Recognition & Rewards</div>
+    <h2 class="section-title">Prizes & Awards</h2>
+    <p class="section-desc">
+      Winners in each category receive cash prizes, certificates, and professional recognition. Top papers are published in the STEM Scholar Digital Journal.
+    </p>
+  </div>
+
+  <div class="prizes-grid">
+    <div class="prize-card silver-prize reveal">
+      <div class="prize-medal">🥈</div>
+      <div class="prize-rank">2nd Place</div>
+      <div class="prize-title">Silver Award</div>
+      <div class="prize-amount">$500</div>
+      <ul class="prize-perks">
+        <li>Per-category prize</li>
+        <li>Official certificate</li>
+        <li>Journal publication</li>
+        <li>Mentor introduction</li>
+      </ul>
+    </div>
+
+    <div class="prize-card gold-prize reveal">
+      <div class="prize-medal">🥇</div>
+      <div class="prize-rank">Grand Champion</div>
+      <div class="prize-title">Gold Award</div>
+      <div class="prize-amount">$1,000</div>
+      <ul class="prize-perks">
+        <li>Best Overall Paper</li>
+        <li>Journal publication</li>
+        <li>Certificate of Excellence</li>
+        <li>Letter of recognition</li>
+        <li>Feature interview</li>
+      </ul>
+    </div>
+
+    <div class="prize-card bronze-prize reveal">
+      <div class="prize-medal">🥉</div>
+      <div class="prize-rank">3rd Place</div>
+      <div class="prize-title">Bronze Award</div>
+      <div class="prize-amount">$250</div>
+      <ul class="prize-perks">
+        <li>Per-category prize</li>
+        <li>Official certificate</li>
+        <li>Honorable mention</li>
+        <li>Feedback report</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prizes-note reveal">
+    <strong>All participants</strong> receive a personalized written feedback report and digital certificate of participation — valuable for college applications and portfolios.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ ELIGIBILITY ═══════════════════════════════════ -->
+<section id="eligibility">
+  <div class="center reveal">
+    <div class="section-label">Who Can Enter</div>
+    <h2 class="section-title">Eligibility Requirements</h2>
+    <p class="section-desc">The STEM Scholar Competition is designed to be inclusive and accessible to any motivated high school student.</p>
+  </div>
+
+  <div class="elig-grid reveal">
+    <div class="elig-card yes">
+      <div class="elig-card-title">✅ You are eligible if...</div>
+      <ul class="elig-list">
+        <li>You are currently enrolled in grades 9–12 (or international equivalent)</li>
+        <li>You are 14–18 years of age at time of submission</li>
+        <li>Your paper is original work not previously published</li>
+        <li>You are the primary author (co-authors are allowed)</li>
+        <li>You are from any country worldwide</li>
+        <li>You do not require lab affiliation or faculty sponsorship</li>
+        <li>Your paper is written in English</li>
+      </ul>
+    </div>
+    <div class="elig-card no">
+      <div class="elig-card-title">❌ You are not eligible if...</div>
+      <ul class="elig-list">
+        <li>You have already graduated from high school</li>
+        <li>Your paper was written primarily by an adult or AI</li>
+        <li>The paper has been previously published in another journal</li>
+        <li>You are simultaneously submitting to another competition with the same paper</li>
+        <li>Your paper does not relate to a STEM subject</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="elig-rules reveal">
+    <div class="rule-card">
+      <div class="rule-num">1</div>
+      <h4>Co-authorship</h4>
+      <p>Up to 3 co-authors are allowed. All co-authors must be eligible high school students. Each author must be listed at submission.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">2</div>
+      <h4>Mentor Acknowledgment</h4>
+      <p>You may acknowledge a faculty mentor or supervisor, but the research and writing must be substantially your own work.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">3</div>
+      <h4>Academic Integrity</h4>
+      <p>All submissions are checked for plagiarism. Any fabrication of data or results will result in immediate disqualification.</p>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">4</div>
+      <h4>AI Use Policy</h4>
+      <p>AI tools may be used for grammar editing only. AI-generated analysis, arguments, or results are prohibited and will be flagged.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SUBMISSION ═══════════════════════════════════ -->
+<section id="submission">
+  <div class="center reveal">
+    <div class="section-label">How to Enter</div>
+    <h2 class="section-title">Submission Guide</h2>
+    <p class="section-desc">Follow these four steps to enter the STEM Scholar Competition. The process is straightforward — no prior research experience required.</p>
+  </div>
+
+  <div class="sub-steps">
+    <div class="sub-step reveal">
+      <div class="sub-step-num"></div>
+      <h4>Register an Account</h4>
+      <p>Create a free account on the submission portal. You'll need your name, school, grade level, and email address.</p>
+    </div>
+    <div class="sub-step reveal">
+      <div class="sub-step-num"></div>
+      <h4>Submit Your Abstract</h4>
+      <p>Write a 300-word abstract summarizing your research question, methodology, and key findings. Due October 15, 2026.</p>
+    </div>
+    <div class="sub-step reveal">
+      <div class="sub-step-num"></div>
+      <h4>Upload Your Paper</h4>
+      <p>Submit your full paper as a PDF between 1,500–5,000 words following our formatting guidelines. Due November 30, 2026.</p>
+    </div>
+    <div class="sub-step reveal">
+      <div class="sub-step-num"></div>
+      <h4>Await Results</h4>
+      <p>All authors receive a detailed feedback report. Winners are announced February 14, 2027 via email and on our website.</p>
+    </div>
+  </div>
+
+  <div class="sub-format reveal">
+    <h3>Paper Format Requirements</h3>
+    <div class="format-grid">
+      <div class="format-item">
+        <div class="format-icon">📝</div>
+        <div>
+          <strong>Word Count</strong>
+          <span>1,500–5,000 words (excluding references)</span>
+        </div>
+      </div>
+      <div class="format-item">
+        <div class="format-icon">🔤</div>
+        <div>
+          <strong>Font & Spacing</strong>
+          <span>Times New Roman 12pt, double-spaced</span>
+        </div>
+      </div>
+      <div class="format-item">
+        <div class="format-icon">📐</div>
+        <div>
+          <strong>Margins</strong>
+          <span>1-inch on all sides (standard US Letter)</span>
+        </div>
+      </div>
+      <div class="format-item">
+        <div class="format-icon">📚</div>
+        <div>
+          <strong>Citations</strong>
+          <span>APA, MLA, or Chicago — consistent throughout</span>
+        </div>
+      </div>
+      <div class="format-item">
+        <div class="format-icon">📊</div>
+        <div>
+          <strong>Figures & Tables</strong>
+          <span>Allowed and encouraged; must be original or licensed</span>
+        </div>
+      </div>
+      <div class="format-item">
+        <div class="format-icon">📄</div>
+        <div>
+          <strong>File Format</strong>
+          <span>PDF only — maximum 10 MB file size</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ JUDGES ═══════════════════════════════════ -->
+<section id="judges">
+  <div class="center reveal">
+    <div class="section-label">Our Expert Panel</div>
+    <h2 class="section-title">Meet the Judges</h2>
+    <p class="section-desc">Papers are reviewed by qualified experts across all STEM disciplines — including university researchers, industry scientists, and science educators.</p>
+  </div>
+
+  <div class="judges-grid">
+    <div class="judge-card reveal">
+      <div class="judge-avatar">DR</div>
+      <div class="judge-name">Dr. Rebecca Chen</div>
+      <div class="judge-title">Biology & Life Sciences</div>
+      <div class="judge-inst">Associate Professor, University of British Columbia</div>
+    </div>
+    <div class="judge-card reveal">
+      <div class="judge-avatar">MA</div>
+      <div class="judge-name">Dr. Marcus Adeyemi</div>
+      <div class="judge-title">Physics & Engineering</div>
+      <div class="judge-inst">Research Scientist, MIT Lincoln Laboratory</div>
+    </div>
+    <div class="judge-card reveal">
+      <div class="judge-avatar">SP</div>
+      <div class="judge-name">Dr. Sofia Patel</div>
+      <div class="judge-title">Computer Science & AI</div>
+      <div class="judge-inst">Senior ML Engineer, Google DeepMind</div>
+    </div>
+    <div class="judge-card reveal">
+      <div class="judge-avatar">JK</div>
+      <div class="judge-name">Prof. James Kim</div>
+      <div class="judge-title">Mathematics</div>
+      <div class="judge-inst">Professor of Pure Mathematics, Stanford University</div>
+    </div>
+    <div class="judge-card reveal">
+      <div class="judge-avatar">LN</div>
+      <div class="judge-name">Dr. Leila Nasser</div>
+      <div class="judge-title">Chemistry</div>
+      <div class="judge-inst">Principal Investigator, Scripps Research Institute</div>
+    </div>
+    <div class="judge-card reveal">
+      <div class="judge-avatar">TW</div>
+      <div class="judge-name">Dr. Thomas Walker</div>
+      <div class="judge-title">Earth & Environmental Science</div>
+      <div class="judge-inst">Climate Researcher, NOAA</div>
+    </div>
+  </div>
+
+  <div class="judges-note reveal">
+    <strong>Interested in judging?</strong> We are actively recruiting expert volunteers. <a href="#register" style="color:var(--sky);font-weight:600;">Get in touch →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FAQ ═══════════════════════════════════ -->
+<section id="faq">
+  <div class="center reveal">
+    <div class="section-label">Questions Answered</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Do I need to have done laboratory research to enter?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        No! Research papers can be experimental, theoretical, computational, or review-based. If you don't have access to a lab, you can write a rigorous literature review, a mathematical proof, a data analysis paper, or a theoretical argument. What matters is the quality of your reasoning and engagement with existing knowledge.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Is there an entry fee?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        No. The STEM Scholar Competition is completely free to enter. We believe financial barriers should never prevent talented students from participating in science.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Can I submit a paper I wrote for a class?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, as long as the paper has not been previously published or submitted to another competition simultaneously. Class papers that meet the format requirements and represent your original thinking are absolutely welcome.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        What if I am home-schooled or do not attend a traditional school?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Home-schooled students are fully eligible. You will need to provide documentation confirming your grade level equivalent (e.g., a letter from your parent/guardian educator or an enrollment document). We welcome students from all educational backgrounds.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How is my paper judged?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Papers are evaluated on five criteria: (1) Research Question Clarity, (2) Methodology & Rigor, (3) Analysis & Interpretation, (4) Originality & Contribution, and (5) Writing & Organization. Each criterion is scored on a 20-point scale by at least two independent judges. Scores are averaged, and any major discrepancies trigger a third review.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Will my paper be published without my permission?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        No. Publication in the STEM Scholar Digital Journal requires your explicit consent. You retain full copyright over your work. By submitting, you only grant us permission to review and display your paper in the context of the competition — not to publish it.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Are international students eligible?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes. The STEM Scholar Competition is open to high school students worldwide. Prizes are distributed internationally via bank transfer or check. Papers must be submitted in English.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ REGISTER ═══════════════════════════════════ -->
+<section id="register">
+  <div class="register-content reveal">
+    <div class="section-label">Join the Movement</div>
+    <h2 class="section-title">Ready to Compete?</h2>
+    <p class="register-desc">
+      Register now to secure your spot in the inaugural STEM Scholar Competition 2026. It's free, open worldwide, and the best way to showcase your scientific voice.
+    </p>
+
+    <div class="register-form">
+      <input type="email" placeholder="Enter your email address" id="emailInput" />
+      <button onclick="handleRegister()">Get Started →</button>
+    </div>
+    <div class="register-note" id="registerMsg">Free to enter · No spam · Unsubscribe anytime</div>
+
+    <div class="register-links">
+      <a href="#submission">Submission Guidelines</a>
+      <a href="#eligibility">Eligibility Requirements</a>
+      <a href="#categories">All Categories</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">S²</div>
+        <div class="footer-logo-text">STEM Scholar Competition</div>
+      </div>
+      <p>A global research paper competition for high school students in all areas of science, technology, engineering, and mathematics.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Competition</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#prizes">Prizes</a></li>
+        <li><a href="#judges">Judges</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Participate</h5>
+      <ul>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#submission">How to Submit</a></li>
+        <li><a href="#register">Register Free</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:info@stemsscholar.org">info@stemscholar.org</a></li>
+        <li><a href="#">Judge Applications</a></li>
+        <li><a href="#">Press Inquiries</a></li>
+        <li><a href="#">Sponsor the Competition</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 STEM Scholar Competition. All rights reserved.</span>
+    <div style="display:flex;gap:20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Academic Integrity Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════ SCRIPTS ═══════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll shadow ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ── Mobile nav toggle ── */
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  /* ── Hero particles ── */
+  (function spawnParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['#3b82f6','#2563eb','#0d9488','#f59e0b','#8b5cf6','#ffffff'];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      const size = Math.random() * 6 + 3;
+      el.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration:${Math.random()*12+8}s;
+        animation-delay:${Math.random()*8}s;
+      `;
+      container.appendChild(el);
+    }
+  })();
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── FAQ toggle ── */
+  function toggleFaq(questionEl) {
+    const item = questionEl.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Register email handler ── */
+  function handleRegister() {
+    const input = document.getElementById('emailInput');
+    const msg   = document.getElementById('registerMsg');
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = '#ef4444';
+      msg.textContent = 'Please enter a valid email address.';
+      msg.style.color = '#fca5a5';
+      return;
+    }
+    input.style.borderColor = '#10b981';
+    input.value = '';
+    msg.textContent = '🎉 You\'re on the list! Check your inbox for next steps.';
+    msg.style.color = '#6ee7b7';
+    msg.style.fontSize = '14px';
+  }
+</script>
+</body>
+</html>
