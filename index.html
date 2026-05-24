@@ -315,10 +315,12 @@
     .about-card {
       background: var(--navy);
       border-radius: 20px;
-      padding: 48px 40px;
+      padding: 48px 40px 36px;
       color: white;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .about-card::before {
       content: "⚗";
@@ -348,9 +350,8 @@
       font-weight: 500;
     }
     .about-float-badge {
-      position: absolute;
-      bottom: -18px;
-      right: 28px;
+      align-self: flex-end;
+      margin-top: 24px;
       background: var(--accent);
       color: var(--navy);
       padding: 10px 20px;
